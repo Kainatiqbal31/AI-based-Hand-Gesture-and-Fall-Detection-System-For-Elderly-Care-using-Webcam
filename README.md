@@ -181,6 +181,33 @@ VisionGuard_FYP/
 
 ---
 
+## Camera Configuration
+
+### Option 1: Laptop Webcam (Default)
+
+No configuration needed. Uses built-in webcam (index 0).
+
+### Option 2: CCTV/360 Camera (RTSP)
+
+Add to `.env` file:
+
+```env
+# Camera Type: webcam (default) or rtsp
+CAMERA_TYPE=rtsp
+
+# RTSP stream URL from your CCTV camera
+RTSP_URL=rtsp://username:password@192.168.1.100:554/stream1
+```
+
+The system automatically falls back to webcam if CCTV connection fails.
+
+**Common RTSP formats:**
+- Hikvision: `rtsp://admin:password@IP:554/Streaming/Channels/101`
+- Dahua: `rtsp://admin:password@IP:554/cam/realmonitor?channel=1&subtype=0`
+- Reolink: `rtsp://admin:password@IP:554/h264/main`
+
+---
+
 ## License
 
 This project was developed as a Final Year Project (FYP).

@@ -59,6 +59,11 @@ def login():
     return render_template("login.html")
 
 
+@auth.route("/")
+def home():
+    return redirect(url_for("auth.login"))
+
+
 @auth.route("/logout")
 def logout():
     logout_user()
